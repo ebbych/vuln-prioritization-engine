@@ -15,6 +15,10 @@ Tells you which vulnerabilities to fix first, every day, and why. It combines pu
 4. Puts every finding in one of four tiers with a due date and the reasons behind it.
 5. Reports what changed since the last run.
 
+![How it works](docs/overview.svg)
+
+Read the [whitepaper](docs/WHITEPAPER.md) for the reasoning and a real run.
+
 No AI model is involved in the decision. The rules are a short table you can read, test and defend to an auditor.
 
 ## The rules
