@@ -1,0 +1,55 @@
+# Example inventory. Replace with your own assets.
+# exposure: internet | internal        criticality: low | medium | high | critical
+assets:
+  - name: fw-edge-01
+    vendor: Palo Alto Networks
+    product: PAN-OS
+    version: "10.2.7"
+    exposure: internet
+    criticality: critical
+    owner: network-team
+
+  - name: vpn-01
+    vendor: Ivanti
+    product: Connect Secure
+    aliases: [Connect Secure and Policy Secure, Pulse Connect Secure]
+    exposure: internet
+    criticality: high
+    owner: network-team
+
+  - name: mail-01
+    vendor: Microsoft
+    product: Exchange Server
+    exposure: internet
+    criticality: high
+    owner: messaging-team
+
+  - name: dc-01
+    vendor: Microsoft
+    product: Windows
+    exposure: internal
+    criticality: critical
+    owner: identity-team
+
+  - name: staff-browsers
+    vendor: Google
+    product: Chromium
+    aliases: [Chrome, Chromium V8]
+    exposure: internet
+    criticality: medium
+    owner: endpoint-team
+
+  - name: wiki-01
+    vendor: Atlassian
+    product: Confluence
+    aliases: [Confluence Data Center and Server]
+    exposure: internal
+    criticality: medium
+    owner: it-apps
+
+  - name: esx-cluster
+    vendor: VMware
+    product: ESXi
+    exposure: internal
+    criticality: critical
+    owner: infra-team

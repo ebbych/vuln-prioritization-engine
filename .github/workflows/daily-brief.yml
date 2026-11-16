@@ -1,0 +1,32 @@
+name: Daily vulnerability brief
+
+on:
+  schedule:
+    - cron: "17 12 * * *"   # every day, 12:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Build the brief
+        run: |
+          mkdir -p briefs
+          vulnrank run --inventory examples/inventory.yaml --findings examples/findings.csv \
+            --state briefs/state.json --out "briefs/$(date -u +%F).md" --json briefs/latest.json --html briefs/latest.html
+          cp "briefs/$(date -u +%F).md" briefs/latest.md
+      - name: Commit the brief
+        run: |
+          git config user.name "vulnrank-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add briefs
+          git diff --cached --quiet || git commit -m "Vulnerability brief $(date -u +%F)"
+          git push
