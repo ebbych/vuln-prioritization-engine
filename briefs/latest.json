@@ -19,7 +19,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2024-04-12)",
    "Used in ransomware campaigns",
@@ -51,7 +51,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -83,7 +83,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -115,7 +115,7 @@
   "automatable": "no",
   "technical_impact": "partial",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-10-30)",
    "Internet-facing",
@@ -143,7 +143,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-10-30)",
    "Gives full control of the system",
@@ -172,7 +172,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-11-10)",
    "Gives full control of the system",
@@ -201,7 +201,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-11-18",
+  "due": "2026-11-19",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2023-10-05)",
    "Used in ransomware campaigns",
@@ -233,7 +233,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Track*",
-  "due": "2026-12-16",
+  "due": "2026-12-17",
   "reasons": [
    "Public proof-of-concept exists",
    "EPSS 45% chance of exploitation in 30 days",
