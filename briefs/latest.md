@@ -1,4 +1,4 @@
-# Vulnerability brief, 2026-12-05
+# Vulnerability brief, 2026-12-06
 
 **Act**: 5 | **Attend**: 0 | **Track***: 1 | **Track**: 0
 
@@ -8,17 +8,17 @@ CISA KEV catalog version 2026.12.04.
 
 | Asset | CVE | Vulnerability | Why | Fix by | Owner | Confirmed? |
 |---|---|---|---|---|---|---|
-| fw-edge-01 | CVE-2024-3400 | Palo Alto Networks PAN-OS Command Injection Vulnerability | Exploited in the wild (CISA KEV, added 2024-04-12); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internet-facing; Asset criticality: critical; CVSS 10.0 | 2026-12-07 | network-team | Yes (scanner) |
-| dc-01 | CVE-2020-1472 | Microsoft Netlogon Privilege Escalation Vulnerability | Exploited in the wild (CISA KEV, added 2021-11-03); Used in ransomware campaigns; EPSS 99% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internal only; Asset criticality: critical; CVSS 5.5 | 2026-12-07 | identity-team | Yes (scanner) |
-| mail-01 | CVE-2021-26855 | Microsoft Exchange Server Remote Code Execution Vulnerability | Exploited in the wild (CISA KEV, added 2021-11-03); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internet-facing; Asset criticality: high; CVSS 9.1 | 2026-12-07 | messaging-team | Yes (scanner) |
-| staff-browsers | CVE-2026-125350 | Google Chromium Use-After-Free Vulnerability | Exploited in the wild (CISA KEV, added 2026-11-10); Gives full control of the system; Internet-facing; Asset criticality: medium; CVSS 8.8 | 2026-12-07 | endpoint-team | No, product match only; check version |
-| wiki-01 | CVE-2023-22515 | Atlassian Confluence Data Center and Server Broken Access Control Vulnerability | Exploited in the wild (CISA KEV, added 2023-10-05); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internal only; Asset criticality: medium; CVSS 10.0 | 2026-12-07 | it-apps | Yes (scanner) |
+| fw-edge-01 | CVE-2024-3400 | Palo Alto Networks PAN-OS Command Injection Vulnerability | Exploited in the wild (CISA KEV, added 2024-04-12); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internet-facing; Asset criticality: critical; CVSS 10.0 | 2026-12-08 | network-team | Yes (scanner) |
+| dc-01 | CVE-2020-1472 | Microsoft Netlogon Privilege Escalation Vulnerability | Exploited in the wild (CISA KEV, added 2021-11-03); Used in ransomware campaigns; EPSS 99% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internal only; Asset criticality: critical; CVSS 5.5 | 2026-12-08 | identity-team | Yes (scanner) |
+| mail-01 | CVE-2021-26855 | Microsoft Exchange Server Remote Code Execution Vulnerability | Exploited in the wild (CISA KEV, added 2021-11-03); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internet-facing; Asset criticality: high; CVSS 9.1 | 2026-12-08 | messaging-team | Yes (scanner) |
+| staff-browsers | CVE-2026-125350 | Google Chromium Use-After-Free Vulnerability | Exploited in the wild (CISA KEV, added 2026-11-10); Gives full control of the system; Internet-facing; Asset criticality: medium; CVSS 8.8 | 2026-12-08 | endpoint-team | No, product match only; check version |
+| wiki-01 | CVE-2023-22515 | Atlassian Confluence Data Center and Server Broken Access Control Vulnerability | Exploited in the wild (CISA KEV, added 2023-10-05); Used in ransomware campaigns; EPSS 100.0% chance of exploitation in 30 days; Exploitation can be automated; Gives full control of the system; Internal only; Asset criticality: medium; CVSS 10.0 | 2026-12-08 | it-apps | Yes (scanner) |
 
 ## Track*: fix this month, watch closely
 
 | Asset | CVE | Vulnerability | Why | Fix by | Owner | Confirmed? |
 |---|---|---|---|---|---|---|
-| esx-cluster | CVE-2021-21974 | OpenSLP as used in ESXi (7.0 before ESXi70U1c-17325551, 6.7 before ESXi670-202102401-SG,... | Public proof-of-concept exists; EPSS 45% chance of exploitation in 30 days; Gives full control of the system; Internal only; Asset criticality: critical; CVSS 8.8 | 2027-01-04 | infra-team | Yes (scanner) |
+| esx-cluster | CVE-2021-21974 | OpenSLP as used in ESXi (7.0 before ESXi70U1c-17325551, 6.7 before ESXi670-202102401-SG,... | Public proof-of-concept exists; EPSS 45% chance of exploitation in 30 days; Gives full control of the system; Internal only; Asset criticality: critical; CVSS 8.8 | 2027-01-05 | infra-team | Yes (scanner) |
 
 ---
 Rules: `Act` = exploited in the wild and the asset is internet-facing, high-criticality, or the flaw is used by ransomware. `Attend` = exploited elsewhere, or very likely to be (EPSS at least 50%) on an internet-facing asset. `Track*` = elevated likelihood, a public proof-of-concept, or CVSS 9+ on an internet-facing asset. `Track` = everything else.
