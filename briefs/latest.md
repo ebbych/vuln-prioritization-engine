@@ -2,7 +2,7 @@
 
 **Act**: 6 | **Attend**: 0 | **Track***: 1 | **Track**: 0
 
-CISA KEV catalog version 2026.12.07.
+CISA KEV catalog version 2026.12.08.
 
 ## Act: fix or mitigate now
 
