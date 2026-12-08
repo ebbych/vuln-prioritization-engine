@@ -19,7 +19,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-08",
+  "due": "2026-12-10",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2024-04-12)",
    "Used in ransomware campaigns",
@@ -51,7 +51,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-08",
+  "due": "2026-12-10",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -83,7 +83,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-08",
+  "due": "2026-12-10",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -93,6 +93,35 @@
    "Internet-facing",
    "Asset criticality: high",
    "CVSS 9.1"
+  ]
+ },
+ {
+  "asset": "mail-01",
+  "cve": "CVE-2026-145693",
+  "origin": "kev-match",
+  "product": "Microsoft Exchange Server",
+  "exposure": "internet",
+  "criticality": "high",
+  "owner": "messaging-team",
+  "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+  "in_kev": true,
+  "kev_added": "2026-12-07",
+  "kev_due": "2026-12-10",
+  "ransomware": false,
+  "epss": null,
+  "epss_percentile": null,
+  "cvss": 9.3,
+  "exploitation": "active",
+  "automatable": "no",
+  "technical_impact": "total",
+  "tier": "Act",
+  "due": "2026-12-10",
+  "reasons": [
+   "Exploited in the wild (CISA KEV, added 2026-12-07)",
+   "Gives full control of the system",
+   "Internet-facing",
+   "Asset criticality: high",
+   "CVSS 9.3"
   ]
  },
  {
@@ -109,13 +138,13 @@
   "kev_due": "2026-11-24",
   "ransomware": false,
   "epss": 0.068,
-  "epss_percentile": 0.9417,
+  "epss_percentile": 0.94191,
   "cvss": 8.8,
   "exploitation": "active",
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-08",
+  "due": "2026-12-10",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-11-10)",
    "Gives full control of the system",
@@ -144,7 +173,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-08",
+  "due": "2026-12-10",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2023-10-05)",
    "Used in ransomware campaigns",
@@ -170,13 +199,13 @@
   "kev_due": null,
   "ransomware": false,
   "epss": 0.45063,
-  "epss_percentile": 0.98812,
+  "epss_percentile": 0.98816,
   "cvss": 8.8,
   "exploitation": "poc",
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Track*",
-  "due": "2027-01-05",
+  "due": "2027-01-07",
   "reasons": [
    "Public proof-of-concept exists",
    "EPSS 45% chance of exploitation in 30 days",
