@@ -19,7 +19,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-12",
+  "due": "2026-12-13",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2024-04-12)",
    "Used in ransomware campaigns",
@@ -29,6 +29,34 @@
    "Internet-facing",
    "Asset criticality: critical",
    "CVSS 10.0"
+  ]
+ },
+ {
+  "asset": "fw-edge-01",
+  "cve": "CVE-2026-0342",
+  "origin": "kev-match",
+  "product": "Palo Alto Networks PAN-OS",
+  "exposure": "internet",
+  "criticality": "critical",
+  "owner": "network-team",
+  "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+  "in_kev": true,
+  "kev_added": "2026-12-10",
+  "kev_due": "2026-12-24",
+  "ransomware": false,
+  "epss": 0.00426,
+  "epss_percentile": 0.38758,
+  "cvss": 8.3,
+  "exploitation": "active",
+  "automatable": "no",
+  "technical_impact": "partial",
+  "tier": "Act",
+  "due": "2026-12-13",
+  "reasons": [
+   "Exploited in the wild (CISA KEV, added 2026-12-10)",
+   "Internet-facing",
+   "Asset criticality: critical",
+   "CVSS 8.3"
   ]
  },
  {
@@ -51,7 +79,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-12",
+  "due": "2026-12-13",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -61,6 +89,35 @@
    "Internal only",
    "Asset criticality: critical",
    "CVSS 5.5"
+  ]
+ },
+ {
+  "asset": "dc-01",
+  "cve": "CVE-2026-105519",
+  "origin": "kev-match",
+  "product": "Microsoft Windows",
+  "exposure": "internal",
+  "criticality": "critical",
+  "owner": "identity-team",
+  "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+  "in_kev": true,
+  "kev_added": "2026-12-10",
+  "kev_due": "2026-12-13",
+  "ransomware": false,
+  "epss": null,
+  "epss_percentile": null,
+  "cvss": 8.1,
+  "exploitation": "active",
+  "automatable": "no",
+  "technical_impact": "total",
+  "tier": "Act",
+  "due": "2026-12-13",
+  "reasons": [
+   "Exploited in the wild (CISA KEV, added 2026-12-10)",
+   "Gives full control of the system",
+   "Internal only",
+   "Asset criticality: critical",
+   "CVSS 8.1"
   ]
  },
  {
@@ -83,7 +140,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-12",
+  "due": "2026-12-13",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -109,48 +166,19 @@
   "kev_due": "2026-12-10",
   "ransomware": false,
   "epss": 0.03058,
-  "epss_percentile": 0.88142,
+  "epss_percentile": 0.88163,
   "cvss": 9.3,
   "exploitation": "active",
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-12",
+  "due": "2026-12-13",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-07)",
    "Gives full control of the system",
    "Internet-facing",
    "Asset criticality: high",
    "CVSS 9.3"
-  ]
- },
- {
-  "asset": "staff-browsers",
-  "cve": "CVE-2026-125350",
-  "origin": "kev-match",
-  "product": "Google Chromium",
-  "exposure": "internet",
-  "criticality": "medium",
-  "owner": "endpoint-team",
-  "name": "Google Chromium Use-After-Free Vulnerability",
-  "in_kev": true,
-  "kev_added": "2026-11-10",
-  "kev_due": "2026-11-24",
-  "ransomware": false,
-  "epss": 0.068,
-  "epss_percentile": 0.94233,
-  "cvss": 8.8,
-  "exploitation": "active",
-  "automatable": "no",
-  "technical_impact": "total",
-  "tier": "Act",
-  "due": "2026-12-12",
-  "reasons": [
-   "Exploited in the wild (CISA KEV, added 2026-11-10)",
-   "Gives full control of the system",
-   "Internet-facing",
-   "Asset criticality: medium",
-   "CVSS 8.8"
   ]
  },
  {
@@ -173,7 +201,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-12",
+  "due": "2026-12-13",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2023-10-05)",
    "Used in ransomware campaigns",
@@ -199,13 +227,13 @@
   "kev_due": null,
   "ransomware": false,
   "epss": 0.45063,
-  "epss_percentile": 0.98825,
+  "epss_percentile": 0.98827,
   "cvss": 8.8,
   "exploitation": "poc",
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Track*",
-  "due": "2027-01-09",
+  "due": "2027-01-10",
   "reasons": [
    "Public proof-of-concept exists",
    "EPSS 45% chance of exploitation in 30 days",
