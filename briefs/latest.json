@@ -19,7 +19,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2024-04-12)",
    "Used in ransomware campaigns",
@@ -45,13 +45,13 @@
   "kev_due": "2026-12-24",
   "ransomware": false,
   "epss": 0.01611,
-  "epss_percentile": 0.77186,
+  "epss_percentile": 0.77195,
   "cvss": 8.3,
   "exploitation": "active",
   "automatable": "no",
   "technical_impact": "partial",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-10)",
    "Internet-facing",
@@ -79,7 +79,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -111,7 +111,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-10)",
    "EPSS 55% chance of exploitation in 30 days",
@@ -141,7 +141,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -173,7 +173,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-07)",
    "EPSS 24% chance of exploitation in 30 days",
@@ -203,7 +203,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-15",
+  "due": "2026-12-16",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2023-10-05)",
    "Used in ransomware campaigns",
@@ -235,7 +235,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Track*",
-  "due": "2027-01-12",
+  "due": "2027-01-13",
   "reasons": [
    "Public proof-of-concept exists",
    "EPSS 34% chance of exploitation in 30 days",
