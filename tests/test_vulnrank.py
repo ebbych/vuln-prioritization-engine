@@ -140,3 +140,51 @@ def test_dashboard_embeds_findings_safely(tmp_path):
     assert data["findings"][0]["change"] == "was Track" and data["findings"][0]["name"].startswith("Evil </script>")
     assert data["resolved"] == [{"asset": "gone-host", "cve": "CVE-2000-0001"}]
     assert data["problems"] == ["EPSS unavailable"] and [t["name"] for t in data["tiers"]] == ["Act", "Attend", "Track*", "Track"]
+
+
+def _server(tmp_path):
+    from vulnrank.mcp_server import VulnrankServer
+    return VulnrankServer("examples/inventory.yaml", "examples/findings.csv",
+                          sources=Sources(tmp_path / "cache", fetch=fake_fetch(True)))
+
+
+def _rpc(server, method, params=None, msg_id=1):
+    return server.handle({"jsonrpc": "2.0", "id": msg_id, "method": method, "params": params or {}})
+
+
+def test_mcp_server_handshake_and_tool_list(tmp_path):
+    server = _server(tmp_path)
+    init = _rpc(server, "initialize", {"protocolVersion": "2025-06-18", "capabilities": {}})["result"]
+    assert init["protocolVersion"] == "2025-06-18" and init["serverInfo"]["name"] == "vulnrank"
+    assert _rpc(server, "initialize", {"protocolVersion": "1999-01-01"})["result"]["protocolVersion"] == "2025-11-25"
+    assert server.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
+    names = [t["name"] for t in _rpc(server, "tools/list")["result"]["tools"]]
+    assert names == ["vulnrank_summary", "vulnrank_top", "vulnrank_asset", "vulnrank_cve"]
+    assert _rpc(server, "resources/list")["error"]["code"] == -32601
+
+
+def test_mcp_server_tools_are_read_only_answers_with_a_source_label(tmp_path):
+    server = _server(tmp_path)
+    top = _rpc(server, "tools/call", {"name": "vulnrank_top", "arguments": {"limit": 3}})["result"]
+    data = top["structuredContent"]
+    assert top["isError"] is False and json.loads(top["content"][0]["text"]) == data
+    assert 1 <= len(data["findings"]) <= 3 and data["source"]["tool"] == "vulnrank"
+    assert all("confirmed" in f and f["reasons"] for f in data["findings"])
+    first = data["findings"][0]
+    asset = _rpc(server, "tools/call", {"name": "vulnrank_asset", "arguments": {"asset": first["asset"].upper()}})
+    assert asset["result"]["structuredContent"]["in_inventory"] is True
+    assert first["cve"] in [f["cve"] for f in asset["result"]["structuredContent"]["findings"]]
+    nothing = _rpc(server, "tools/call", {"name": "vulnrank_asset", "arguments": {"asset": "no-such-host"}})
+    assert nothing["result"]["structuredContent"]["in_inventory"] is False
+    assert nothing["result"]["structuredContent"]["findings"] == []
+    assert _rpc(server, "tools/call", {"name": "delete_everything", "arguments": {}})["result"]["isError"] is True
+    assert _rpc(server, "tools/call", {"name": "vulnrank_asset", "arguments": {}})["result"]["isError"] is True
+
+
+def test_mcp_server_stdio_loop_survives_bad_input(tmp_path):
+    import io
+    server = _server(tmp_path)
+    out = io.StringIO()
+    server.serve(io.StringIO('not json\n\n{"jsonrpc":"2.0","id":7,"method":"ping"}\n[1,2]\n'), out)
+    replies = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert replies[0]["error"]["code"] == -32700 and replies[1] == {"jsonrpc": "2.0", "id": 7, "result": {}}

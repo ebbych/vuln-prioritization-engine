@@ -2,7 +2,7 @@
 
 Tells you which vulnerabilities to fix first, every day, and why. It combines public exploit data with your own asset inventory and writes a short ranked brief.
 
-> Status: v0.2. The engine, brief, dashboard and tests work, and it has been run against live CISA and EPSS data. The scheduled GitHub workflow has not been run yet (details under "What is and is not verified").
+> Status: v0.3. The engine, brief, dashboard, MCP server and tests work. It has been run against live CISA and EPSS data, and the scheduled GitHub workflow has published a brief every day since mid-November 2026 (see `briefs/`).
 
 ## What it does
 
@@ -38,7 +38,7 @@ CVSS is deliberately a minor input. In the sample run, the CVE record for Zerolo
 
 ```bash
 pip install -e ".[dev]"
-pytest                                    # 20 tests, no network needed
+pytest                                    # 23 tests, no network needed
 vulnrank run --inventory examples/inventory.yaml --findings examples/findings.csv \
   --state state.json --out brief.md --html dashboard.html
 ```
@@ -62,6 +62,23 @@ assets:
     owner: network-team
 ```
 
+## Use it from an AI agent (MCP)
+
+vulnrank runs as a read-only [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI agent can ask what to patch first, or how exposed the host in an alert is:
+
+```bash
+python -m vulnrank.mcp_server --inventory examples/inventory.yaml --findings examples/findings.csv
+```
+
+| Tool | Answers |
+|---|---|
+| `vulnrank_summary` | How many findings sit in each tier, and any data gaps in this run |
+| `vulnrank_top` | The most urgent findings, with tier, due date, owner and reasons |
+| `vulnrank_asset` | Every finding on one host, with its exposure and criticality |
+| `vulnrank_cve` | Which hosts a CVE affects here, and how urgent it is on each |
+
+Every answer carries a source label and marks product-name matches as unconfirmed. The server takes no actions and needs no extra dependencies. It has been checked against the official MCP Python SDK client (2.3.0).
+
 ### Run it daily
 
 `.github/workflows/daily-brief.yml` runs every day, writes `briefs/YYYY-MM-DD.md` and commits it. Point it at your own inventory first.
@@ -70,11 +87,12 @@ assets:
 
 | Piece | State |
 |---|---|
-| Decision rules, ranking, change tracking, brief | Tested (20 tests) |
+| Decision rules, ranking, change tracking, brief, dashboard, MCP server | Tested (23 tests) |
 | CISA KEV fetch | Run live via CISA's GitHub mirror. The primary cisa.gov URL was blocked from my build environment, so the fallback path is the one proven. |
 | CVE record + SSVC parsing | Run live against real records |
 | EPSS fetch | Run live from a Windows machine on 2026-11-14: scores returned and used in the ranking. It was blocked from the build environment, so the sample files in `examples/` show the "data gap" notice. |
-| GitHub workflow | Written, not run |
+| GitHub workflow | Running daily since November 2026; each run commits a brief to `briefs/` |
+| MCP server | Checked against the official MCP Python SDK client: handshake, tool list, calls and error handling |
 
 ## Known limits
 
@@ -88,7 +106,7 @@ assets:
 2. Import from scanners (Tenable, Qualys, Rapid7, Wiz) and from a CMDB.
 3. Vendor advisory lookup, with an AI model summarising the fix and any workaround per finding.
 4. Delivery to Slack, email or a ticketing system.
-5. Hook into the security agent as an MCP server so it can answer "what should we patch today?".
+5. ~~Run as an MCP server~~ Done in v0.3. Next: used by the vuln agent in Bastion Security Agents, which is in development.
 
 ## License
 
