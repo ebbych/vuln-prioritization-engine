@@ -20,7 +20,9 @@ from .sources import Sources
 PROTOCOL_VERSIONS = ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25")
 SOURCE = {"tool": "vulnrank", "kind": "internal analysis tool",
           "built_from": ["CISA KEV catalog", "FIRST EPSS", "CVE records with CISA SSVC data", "your asset inventory"],
-          "note": "A finding with confirmed=false is a product-name match only. Check the version before acting."}
+          "note": "A finding with confirmed=false is a product-name match only. Check the version before acting. "
+                  "confirmed=true means the version was confirmed by a scanner; 'match' says whether the "
+                  "conditions the exploit needs were also checked on that asset."}
 
 
 def _obj(properties=None, required=()):
@@ -67,6 +69,7 @@ class VulnrankServer:
                 "epss", "cvss", "reasons")
         out = {k: d.get(k) for k in keep}
         out["confirmed"] = f.origin == "scanner"
+        out["match"] = f.match_label
         return out
 
     # --- tools ---------------------------------------------------------------------------------

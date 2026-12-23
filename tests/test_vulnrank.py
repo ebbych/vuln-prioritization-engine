@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from vulnrank.brief import render
-from vulnrank.engine import Finding, decide, kev_matches, prioritize, product_matches
+from vulnrank.engine import Finding, decide, kev_matches, load_findings, prioritize, product_matches
 from vulnrank.sources import Sources, cve_url, parse_cve_record
 
 TODAY = date(2026, 11, 13)
@@ -110,6 +110,43 @@ def test_scanner_finding_wins_over_product_match(tmp_path):
     assert [f.origin for f in findings if f.asset == "fw"] == ["scanner"]
 
 
+def test_match_states(tmp_path):
+    findings, _ = run(tmp_path, findings=[("fw", "CVE-2024-3400"), ("wiki", "CVE-2023-9999", "not-met"),
+                                          ("dc", "CVE-2023-9999", "met")])
+    match = {(f.asset, f.cve): f.match for f in findings}
+    assert match == {("fw", "CVE-2024-3400"): "version", ("browsers", "CVE-2026-0001"): "product",
+                     ("wiki", "CVE-2023-9999"): "conditions-not-met", ("dc", "CVE-2023-9999"): "conditions-met"}
+    fw = next(f for f in findings if f.asset == "fw")
+    assert fw.match_label == "Version confirmed (scanner); exploit conditions not checked"
+    assert fw.as_dict()["match_label"] == fw.match_label
+
+
+def test_match_state_does_not_change_the_tier(tmp_path):
+    unchecked, _ = run(tmp_path / "a", findings=[("fw", "CVE-2024-3400")])
+    not_met, _ = run(tmp_path / "b", findings=[("fw", "CVE-2024-3400", "not-met")])
+    assert [f.tier for f in unchecked] == [f.tier for f in not_met]
+
+
+def test_load_findings_reads_optional_conditions(tmp_path):
+    old = tmp_path / "old.csv"
+    old.write_text("asset,cve\nfw,cve-2024-3400\n", encoding="utf-8")
+    assert load_findings(old) == [("fw", "CVE-2024-3400", "")]
+    new = tmp_path / "new.csv"
+    new.write_text("asset,cve,conditions\nfw,CVE-1,met\nwiki,CVE-2,Not Met\ndc,CVE-3,\n", encoding="utf-8")
+    assert [c for _, _, c in load_findings(new)] == ["met", "not-met", ""]
+    bad = tmp_path / "bad.csv"
+    bad.write_text("asset,cve,conditions\nfw,CVE-1,maybe\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="line 2"):
+        load_findings(bad)
+
+
+def test_brief_shows_match_state(tmp_path):
+    findings, sources = run(tmp_path, findings=[("fw", "CVE-2024-3400")])
+    text = render(findings, sources.problems, today=TODAY)
+    assert "| Match |" in text
+    assert "exploit conditions not checked" in text and "Product match only; check version" in text
+
+
 def test_missing_epss_degrades_and_is_reported(tmp_path):
     findings, sources = run(tmp_path, epss_ok=False)
     assert findings[0].tier == "Act" and findings[0].epss is None
@@ -169,7 +206,7 @@ def test_mcp_server_tools_are_read_only_answers_with_a_source_label(tmp_path):
     data = top["structuredContent"]
     assert top["isError"] is False and json.loads(top["content"][0]["text"]) == data
     assert 1 <= len(data["findings"]) <= 3 and data["source"]["tool"] == "vulnrank"
-    assert all("confirmed" in f and f["reasons"] for f in data["findings"])
+    assert all("confirmed" in f and f["match"] and f["reasons"] for f in data["findings"])
     first = data["findings"][0]
     asset = _rpc(server, "tools/call", {"name": "vulnrank_asset", "arguments": {"asset": first["asset"].upper()}})
     assert asset["result"]["structuredContent"]["in_inventory"] is True
