@@ -250,7 +250,7 @@ a { color: var(--accent); }
      ["EPSS", f.epss === null || f.epss === undefined ? null : pct(f.epss) + " chance of exploitation in 30 days"],
      ["Exploitation (SSVC)", f.exploitation], ["Automatable (SSVC)", f.automatable],
      ["Technical impact (SSVC)", f.technical_impact],
-     ["Confirmed on this asset", f.confirmed ? "Yes, scanner finding" : "No. Product match only; check the version"]
+     ["Match on this asset", f.match_label]
     ].forEach(function (pair) {
       if (pair[1] === null || pair[1] === undefined || pair[1] === "") return;
       var d = el("div"); d.appendChild(el("dt", null, pair[0])); d.appendChild(el("dd", null, pair[1])); dl.appendChild(d);
@@ -294,7 +294,7 @@ a { color: var(--accent); }
       tr.appendChild(a);
       var v = el("td"); v.appendChild(el("div", "cve", f.cve));
       if (f.name) v.appendChild(el("div", "name", f.name));
-      if (!f.confirmed) v.appendChild(el("div", "name", "Product match only; check version"));
+      if (f.match !== "conditions-met") v.appendChild(el("div", "name", f.match_label));
       tr.appendChild(v);
       var left = daysLeft(f.due);
       var d = el("td", "num", f.due || "-");

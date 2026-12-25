@@ -6,7 +6,7 @@ Tells you which vulnerabilities to fix first, every day, and why. It combines pu
 
 ## What it does
 
-1. Reads your asset inventory (YAML) and, if you have one, a scanner export (CSV of asset and CVE).
+1. Reads your asset inventory (YAML) and, if you have one, a scanner export (CSV of asset and CVE, with an optional column saying whether you checked the exploit's conditions).
 2. Pulls three public sources:
    - **CISA KEV**: vulnerabilities known to be exploited in the wild.
    - **FIRST EPSS**: the probability a vulnerability will be exploited in the next 30 days.
@@ -38,7 +38,7 @@ CVSS is deliberately a minor input. In the sample run, the CVE record for Zerolo
 
 ```bash
 pip install -e ".[dev]"
-pytest                                    # 23 tests, no network needed
+pytest                                    # 27 tests, no network needed
 vulnrank run --inventory examples/inventory.yaml --findings examples/findings.csv \
   --state state.json --out brief.md --html dashboard.html
 ```
@@ -62,6 +62,29 @@ assets:
     owner: network-team
 ```
 
+### Findings format
+
+```csv
+asset,cve,conditions
+fw-edge-01,CVE-2024-3400,met
+dc-01,CVE-2020-1472,
+```
+
+`conditions` is optional. Leave it empty until someone has checked whether the conditions the exploit needs hold on that asset (a feature turned on, a setting, a reachable service), then set it to `met` or `not-met`.
+
+### Match states
+
+Every finding says how far it has been confirmed on the asset:
+
+| Match | Meaning |
+|---|---|
+| Product match only; check version | A new KEV entry names a product you run. Nobody has checked the version. |
+| Version confirmed (scanner); exploit conditions not checked | A scanner reports the CVE on that asset. KEV, EPSS and SSVC describe the CVE in the world, so it may still not be exploitable on this host. |
+| Version confirmed; exploit conditions checked and met | Someone checked, and the asset is exploitable. |
+| Version confirmed; exploit conditions checked and not met | Someone checked, and the conditions do not hold on that asset. |
+
+The match state is a label. It does not change the tier: a finding whose conditions are not met keeps its tier so that the decision to deprioritise it stays with a person.
+
 ## Use it from an AI agent (MCP)
 
 vulnrank runs as a read-only [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI agent can ask what to patch first, or how exposed the host in an alert is:
@@ -77,7 +100,7 @@ python -m vulnrank.mcp_server --inventory examples/inventory.yaml --findings exa
 | `vulnrank_asset` | Every finding on one host, with its exposure and criticality |
 | `vulnrank_cve` | Which hosts a CVE affects here, and how urgent it is on each |
 
-Every answer carries a source label and marks product-name matches as unconfirmed. The server takes no actions and needs no extra dependencies. It has been checked against the official MCP Python SDK client (2.3.0).
+Every answer carries a source label and the finding's match state, so product-name matches show as unconfirmed. The server takes no actions and needs no extra dependencies. It has been checked against the official MCP Python SDK client (2.3.0).
 
 ### Run it daily
 
@@ -87,7 +110,7 @@ Every answer carries a source label and marks product-name matches as unconfirme
 
 | Piece | State |
 |---|---|
-| Decision rules, ranking, change tracking, brief, dashboard, MCP server | Tested (23 tests) |
+| Decision rules, ranking, match states, change tracking, brief, dashboard, MCP server | Tested |
 | CISA KEV fetch | Run live via CISA's GitHub mirror. The primary cisa.gov URL was blocked from my build environment, so the fallback path is the one proven. |
 | CVE record + SSVC parsing | Run live against real records |
 | EPSS fetch | Run live from a Windows machine on 2026-11-14: scores returned and used in the ranking. It was blocked from the build environment, so the sample files in `examples/` show the "data gap" notice. |
@@ -97,6 +120,7 @@ Every answer carries a source label and marks product-name matches as unconfirme
 ## Known limits
 
 - **Product matches are not version checks.** A KEV entry matched by product name is marked "product match only; check version". Only scanner findings count as confirmed.
+- **A confirmed version is not a confirmed exploit.** vulnrank does not check exploit conditions itself. It shows "exploit conditions not checked" until you record the result in the findings file.
 - **Matching is strict whole-word matching** on vendor and product. Add `aliases` when KEV uses a different product name. Broad products such as "Windows" will match many entries.
 - **Exposure and criticality are whatever you put in the inventory.** The ranking is only as good as that file.
 

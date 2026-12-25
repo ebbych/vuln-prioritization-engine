@@ -59,14 +59,16 @@ def render(findings: list[Finding], problems: list[str], previous: dict | None =
         if not rows:
             continue
         out += [f"## {tier}: {MEANING[tier]}", "",
-                "| Asset | CVE | Vulnerability | Why | Fix by | Owner | Confirmed? |", "|---|---|---|---|---|---|---|"]
+                "| Asset | CVE | Vulnerability | Why | Fix by | Owner | Match |", "|---|---|---|---|---|---|---|"]
         for f in rows:
-            confirmed = "Yes (scanner)" if f.origin == "scanner" else "No, product match only; check version"
             name = (f.name or "").replace("|", "/")
-            out.append(f"| {f.asset} | {f.cve} | {name} | {'; '.join(f.reasons)} | {f.due} | {f.owner or '-'} | {confirmed} |")
+            out.append(f"| {f.asset} | {f.cve} | {name} | {'; '.join(f.reasons)} | {f.due} | {f.owner or '-'} | {f.match_label} |")
         out.append("")
     out += ["---", "Rules: `Act` = exploited in the wild and the asset is internet-facing, high-criticality, or the flaw is "
             "used by ransomware. `Attend` = exploited elsewhere, or very likely to be (EPSS at least 50%) on an "
             "internet-facing asset. `Track*` = elevated likelihood, a public proof-of-concept, or CVSS 9+ on an "
-            "internet-facing asset. `Track` = everything else.", ""]
+            "internet-facing asset. `Track` = everything else.",
+            "Match: a product match is not a version check, and a confirmed version still says nothing about whether "
+            "the conditions the exploit needs hold on that asset. Record what you checked in the findings file's "
+            "`conditions` column (met or not-met).", ""]
     return "\n".join(out)

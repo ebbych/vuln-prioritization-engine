@@ -15,7 +15,8 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run")
     r.add_argument("--inventory", required=True, help="YAML asset inventory")
-    r.add_argument("--findings", help="scanner export: CSV with 'asset' and 'cve' columns")
+    r.add_argument("--findings", help="scanner export: CSV with 'asset' and 'cve' columns, "
+                   "and an optional 'conditions' column (met or not-met)")
     r.add_argument("--since-days", type=int, default=30, help="also match KEV entries added in the last N days")
     r.add_argument("--out", default="brief.md")
     r.add_argument("--html", dest="html_out", help="also write a dashboard: one HTML file you open in a browser")
@@ -28,7 +29,7 @@ def main(argv=None):
     sources = Sources(args.cache)
     inventory = load_inventory(args.inventory)
     scanner = load_findings(args.findings) if args.findings else None
-    unknown = sorted({name for name, _ in scanner or []} - {a["name"] for a in inventory})
+    unknown = sorted({row[0] for row in scanner or []} - {a["name"] for a in inventory})
     if unknown:
         sources.problems.append(f"Findings for assets missing from the inventory were skipped: {', '.join(unknown)}")
     findings = prioritize(inventory, sources, scanner, args.since_days)

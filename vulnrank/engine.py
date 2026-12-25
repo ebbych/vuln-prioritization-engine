@@ -18,12 +18,23 @@ DEFAULT_SLA_DAYS = {"Act": 2, "Attend": 7, "Track*": 30, "Track": 90}
 CRITICALITY = {"low": 1, "medium": 2, "high": 3, "critical": 4}
 EPSS_HIGH, EPSS_ELEVATED = 0.5, 0.1
 
+# How far a finding has been confirmed on the asset. KEV, EPSS and SSVC describe the CVE in the world,
+# so even a confirmed version may not be exploitable on this host (a needed feature or setting may be off).
+MATCH_LABELS = {
+    "product": "Product match only; check version",
+    "version": "Version confirmed (scanner); exploit conditions not checked",
+    "conditions-met": "Version confirmed; exploit conditions checked and met",
+    "conditions-not-met": "Version confirmed; exploit conditions checked and not met",
+}
+CONDITIONS = {"": "version", "met": "conditions-met", "not-met": "conditions-not-met"}
+
 
 @dataclass
 class Finding:
     asset: str
     cve: str
     origin: str                      # "scanner" (confirmed on the asset) or "kev-match" (product match, version unchecked)
+    match: str = "product"           # a key of MATCH_LABELS
     product: str = ""
     exposure: str = "internal"
     criticality: str = "medium"
@@ -47,8 +58,12 @@ class Finding:
     def key(self) -> str:
         return f"{self.asset}|{self.cve}"
 
+    @property
+    def match_label(self) -> str:
+        return MATCH_LABELS[self.match]
+
     def as_dict(self) -> dict:
-        return asdict(self)
+        return {**asdict(self), "match_label": self.match_label}
 
 
 def load_inventory(path: str | Path) -> list[dict]:
@@ -63,10 +78,20 @@ def load_inventory(path: str | Path) -> list[dict]:
     return assets
 
 
-def load_findings(path: str | Path) -> list[tuple[str, str]]:
-    """A scanner export as CSV with 'asset' and 'cve' columns."""
+def _conditions(value: str | None, where: str) -> str:
+    key = re.sub(r"[\s_]+", "-", (value or "").strip().lower())
+    if key not in CONDITIONS:
+        raise ValueError(f"{where}: conditions must be empty, 'met' or 'not-met', not {value!r}")
+    return key
+
+
+def load_findings(path: str | Path) -> list[tuple[str, str, str]]:
+    """A scanner export as CSV with 'asset' and 'cve' columns, and an optional 'conditions' column:
+    empty (not checked yet), 'met' or 'not-met'."""
     with open(path, newline="", encoding="utf-8-sig") as fh:
-        return [(row["asset"].strip(), row["cve"].strip().upper()) for row in csv.DictReader(fh)]
+        return [(row["asset"].strip(), row["cve"].strip().upper(),
+                 _conditions(row.get("conditions"), f"{path} line {n}"))
+                for n, row in enumerate(csv.DictReader(fh), start=2)]
 
 
 def _norm(text: str) -> str:
@@ -155,19 +180,24 @@ def prioritize(inventory, sources, findings=None, since_days=30, today=None, sla
     by_name = {a["name"]: a for a in inventory}
     kev = sources.kev()
 
-    pairs = [(by_name[name], cve, "scanner") for name, cve in (findings or []) if name in by_name]
-    confirmed = {(a["name"], cve) for a, cve, _ in pairs}
-    pairs += [(a, cve, "kev-match") for a, cve in kev_matches(inventory, kev, since_days, today)
+    pairs = []
+    for row in findings or []:      # (asset, cve) or (asset, cve, conditions)
+        name, cve = row[0], row[1]
+        if name in by_name:
+            conditions = _conditions(row[2] if len(row) > 2 else "", f"finding {name} {cve}")
+            pairs.append((by_name[name], cve, "scanner", CONDITIONS[conditions]))
+    confirmed = {(a["name"], cve) for a, cve, _, _ in pairs}
+    pairs += [(a, cve, "kev-match", "product") for a, cve in kev_matches(inventory, kev, since_days, today)
               if (a["name"], cve) not in confirmed]
 
-    cves = sorted({cve for _, cve, _ in pairs})
+    cves = sorted({cve for _, cve, _, _ in pairs})
     epss = sources.epss(cves) if cves else {}
     records = {cve: sources.cve(cve) for cve in cves}
 
     results = []
-    for asset, cve, origin in pairs:
+    for asset, cve, origin, match in pairs:
         entry, record, score = kev.get(cve), records[cve], epss.get(cve, {})
-        f = Finding(asset=asset["name"], cve=cve, origin=origin,
+        f = Finding(asset=asset["name"], cve=cve, origin=origin, match=match,
                     product=f"{asset.get('vendor', '')} {asset.get('product', '')}".strip(),
                     exposure=asset["exposure"], criticality=asset["criticality"], owner=asset.get("owner", ""),
                     name=(entry or {}).get("vulnerabilityName") or _shorten(record["description"]),
