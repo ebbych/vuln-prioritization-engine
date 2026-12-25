@@ -3,6 +3,7 @@
   "asset": "fw-edge-01",
   "cve": "CVE-2024-3400",
   "origin": "scanner",
+  "match": "conditions-met",
   "product": "Palo Alto Networks PAN-OS",
   "exposure": "internet",
   "criticality": "critical",
@@ -19,7 +20,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2024-04-12)",
    "Used in ransomware campaigns",
@@ -29,12 +30,14 @@
    "Internet-facing",
    "Asset criticality: critical",
    "CVSS 10.0"
-  ]
+  ],
+  "match_label": "Version confirmed; exploit conditions checked and met"
  },
  {
   "asset": "fw-edge-01",
   "cve": "CVE-2026-0342",
   "origin": "kev-match",
+  "match": "product",
   "product": "Palo Alto Networks PAN-OS",
   "exposure": "internet",
   "criticality": "critical",
@@ -45,24 +48,25 @@
   "kev_due": "2026-12-24",
   "ransomware": false,
   "epss": 0.04342,
-  "epss_percentile": 0.91738,
-  "cvss": 8.3,
-  "exploitation": "active",
-  "automatable": "no",
-  "technical_impact": "partial",
+  "epss_percentile": 0.9174,
+  "cvss": null,
+  "exploitation": null,
+  "automatable": null,
+  "technical_impact": null,
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-10)",
    "Internet-facing",
-   "Asset criticality: critical",
-   "CVSS 8.3"
-  ]
+   "Asset criticality: critical"
+  ],
+  "match_label": "Product match only; check version"
  },
  {
   "asset": "dc-01",
   "cve": "CVE-2020-1472",
   "origin": "scanner",
+  "match": "version",
   "product": "Microsoft Windows",
   "exposure": "internal",
   "criticality": "critical",
@@ -74,27 +78,26 @@
   "ransomware": true,
   "epss": 0.99389,
   "epss_percentile": 0.99942,
-  "cvss": 5.5,
-  "exploitation": "active",
-  "automatable": "yes",
-  "technical_impact": "total",
+  "cvss": null,
+  "exploitation": null,
+  "automatable": null,
+  "technical_impact": null,
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
    "EPSS 99% chance of exploitation in 30 days",
-   "Exploitation can be automated",
-   "Gives full control of the system",
    "Internal only",
-   "Asset criticality: critical",
-   "CVSS 5.5"
-  ]
+   "Asset criticality: critical"
+  ],
+  "match_label": "Version confirmed (scanner); exploit conditions not checked"
  },
  {
   "asset": "dc-01",
   "cve": "CVE-2026-105519",
   "origin": "kev-match",
+  "match": "product",
   "product": "Microsoft Windows",
   "exposure": "internal",
   "criticality": "critical",
@@ -111,7 +114,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-10)",
    "EPSS 99% chance of exploitation in 30 days",
@@ -119,12 +122,14 @@
    "Internal only",
    "Asset criticality: critical",
    "CVSS 8.1"
-  ]
+  ],
+  "match_label": "Product match only; check version"
  },
  {
   "asset": "dc-01",
   "cve": "CVE-2026-145705",
   "origin": "kev-match",
+  "match": "product",
   "product": "Microsoft Windows",
   "exposure": "internal",
   "criticality": "critical",
@@ -135,26 +140,26 @@
   "kev_due": "2026-12-19",
   "ransomware": false,
   "epss": 0.80786,
-  "epss_percentile": 0.99641,
-  "cvss": 7.5,
-  "exploitation": "active",
-  "automatable": "yes",
-  "technical_impact": "partial",
+  "epss_percentile": 0.99642,
+  "cvss": null,
+  "exploitation": null,
+  "automatable": null,
+  "technical_impact": null,
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-16)",
    "EPSS 81% chance of exploitation in 30 days",
-   "Exploitation can be automated",
    "Internal only",
-   "Asset criticality: critical",
-   "CVSS 7.5"
-  ]
+   "Asset criticality: critical"
+  ],
+  "match_label": "Product match only; check version"
  },
  {
   "asset": "mail-01",
   "cve": "CVE-2021-26855",
   "origin": "scanner",
+  "match": "version",
   "product": "Microsoft Exchange Server",
   "exposure": "internet",
   "criticality": "high",
@@ -171,7 +176,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2021-11-03)",
    "Used in ransomware campaigns",
@@ -181,12 +186,14 @@
    "Internet-facing",
    "Asset criticality: high",
    "CVSS 9.1"
-  ]
+  ],
+  "match_label": "Version confirmed (scanner); exploit conditions not checked"
  },
  {
   "asset": "mail-01",
   "cve": "CVE-2026-145693",
   "origin": "kev-match",
+  "match": "product",
   "product": "Microsoft Exchange Server",
   "exposure": "internet",
   "criticality": "high",
@@ -197,26 +204,26 @@
   "kev_due": "2026-12-10",
   "ransomware": false,
   "epss": 0.30282,
-  "epss_percentile": 0.98317,
-  "cvss": 9.3,
-  "exploitation": "active",
-  "automatable": "no",
-  "technical_impact": "total",
+  "epss_percentile": 0.98318,
+  "cvss": null,
+  "exploitation": null,
+  "automatable": null,
+  "technical_impact": null,
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-07)",
    "EPSS 30% chance of exploitation in 30 days",
-   "Gives full control of the system",
    "Internet-facing",
-   "Asset criticality: high",
-   "CVSS 9.3"
-  ]
+   "Asset criticality: high"
+  ],
+  "match_label": "Product match only; check version"
  },
  {
   "asset": "staff-browsers",
   "cve": "CVE-2024-3157",
   "origin": "kev-match",
+  "match": "product",
   "product": "Google Chromium",
   "exposure": "internet",
   "criticality": "medium",
@@ -227,25 +234,27 @@
   "kev_due": "2026-12-30",
   "ransomware": false,
   "epss": 0.01891,
-  "epss_percentile": 0.80826,
+  "epss_percentile": 0.80836,
   "cvss": 8.3,
   "exploitation": "active",
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2026-12-16)",
    "Gives full control of the system",
    "Internet-facing",
    "Asset criticality: medium",
    "CVSS 8.3"
-  ]
+  ],
+  "match_label": "Product match only; check version"
  },
  {
   "asset": "wiki-01",
   "cve": "CVE-2023-22515",
   "origin": "scanner",
+  "match": "version",
   "product": "Atlassian Confluence",
   "exposure": "internal",
   "criticality": "medium",
@@ -262,7 +271,7 @@
   "automatable": "yes",
   "technical_impact": "total",
   "tier": "Act",
-  "due": "2026-12-26",
+  "due": "2026-12-27",
   "reasons": [
    "Exploited in the wild (CISA KEV, added 2023-10-05)",
    "Used in ransomware campaigns",
@@ -272,12 +281,14 @@
    "Internal only",
    "Asset criticality: medium",
    "CVSS 10.0"
-  ]
+  ],
+  "match_label": "Version confirmed (scanner); exploit conditions not checked"
  },
  {
   "asset": "esx-cluster",
   "cve": "CVE-2021-21974",
   "origin": "scanner",
+  "match": "version",
   "product": "VMware ESXi",
   "exposure": "internal",
   "criticality": "critical",
@@ -294,7 +305,7 @@
   "automatable": "no",
   "technical_impact": "total",
   "tier": "Track*",
-  "due": "2027-01-23",
+  "due": "2027-01-24",
   "reasons": [
    "Public proof-of-concept exists",
    "EPSS 38% chance of exploitation in 30 days",
@@ -302,6 +313,7 @@
    "Internal only",
    "Asset criticality: critical",
    "CVSS 8.8"
-  ]
+  ],
+  "match_label": "Version confirmed (scanner); exploit conditions not checked"
  }
 ]
